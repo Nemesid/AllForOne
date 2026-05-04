@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All For One</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/study-panel.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/ai-worker.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/pins.css">
+  <link rel="stylesheet" href="css/pocket.css">
+  <link rel="stylesheet" href="css/myview.css">
+  <link rel="stylesheet" href="css/rough-board.css">
+  <link rel="stylesheet" href="css/data-center.css">
+  <link rel="stylesheet" href="css/misc.css">
+  <link rel="stylesheet" href="css/cosmos.css">
+</head>
+
+<body>
+  <!-- ===== COSMOS BACKGROUND ===== -->
+  <div class="cosmos-bg">
+    <div class="cosmos-container">
+      <div class="star-layer star-layer-1"></div>
+      <div class="star-layer star-layer-2"></div>
+      <div class="star-layer star-layer-3"></div>
+      <div class="planet planet-1"></div>
+      <div class="planet planet-2"></div>
+      <div class="planet planet-3"></div>
+    </div>
+  </div>
+
+    <script>
+    // Immediate data health check
+    (function checkDataHealth() {
+        const keys = ['pins', 'stats', 'studyData', 'rough'];
+        const existing = keys.filter(k => localStorage.getItem(k));
+        console.log(`[Data Health] Found ${existing.length}/${keys.length} main keys.`);
+        if (existing.length === 0 && localStorage.length > 5) {
+            console.log("[Data Health] Data seems to be there but main keys are missing. LS length:", localStorage.length);
+        }
+    })();
+    </script>
+
+    <!-- ===== LEFT STUDY TRACKER ===== -->
+  <div class="study-panel anim-slide-left delay-1">
+    <h3>📚 Study Tracker</h3>
+    <div class="study-settings" onclick="toggleStudySettings()">⚙️</div>
+    <div id="studyPanel"></div>
+    <div id="studySettingsPanel" class="study-settings-panel hidden">
+      <h4>⚙️ Study Settings</h4>
+      <div id="studySettingsList"></div>
+      <div class="study-add-category">
+        <input id="newCategoryInput" placeholder="New category">
+        <span class="study-add-plus" onclick="addStudyCategory()">＋</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT PANEL ===== -->
+  <div class="right-panel anim-slide-right delay-2">
+    <!-- ===== DATA CENTER ===== -->
+    <div class="data-center-card">
+      <h4>💾 Data Center</h4>
+      <div class="data-center-sections">
+        <!-- Always Visible: All Data -->
+        <div class="data-section primary">
+          <div class="data-label">All Data</div>
+          <div class="data-actions">
+            <button class="data-btn btn-import" onclick="triggerImport('all')">📥 Import</button>
+            <button class="data-btn btn-export" onclick="exportDataSection('all')">📤 Export</button>
+          </div>
+        </div>
+
+        <!-- Toggle Arrow below All Data -->
+        <div class="data-center-toggle-row" onclick="toggleDataCenter()">
+          <span id="dataCenterToggle">▾ View More ▾</span>
+        </div>
+
+        <!-- Collapsible Part -->
+        <div id="dataCenterContent" class="data-center-collapsible">
+          <div class="data-section">
+            <div class="data-label">Pinned Bar</div>
+            <div class="data-actions">
+              <button class="data-btn btn-import" onclick="triggerImport('pins')">📥 Import</button>
+              <button class="data-btn btn-export" onclick="exportDataSection('pins')">📤 Export</button>
+            </div>
+          </div>
+
+          <div class="data-section">
+            <div class="data-label">Study Tracker</div>
+            <div class="data-actions">
+              <button class="data-btn btn-import" onclick="triggerImport('study')">📥 Import</button>
+              <button class="data-btn btn-export" onclick="exportDataSection('study')">📤 Export</button>
+            </div>
+          </div>
+
+          <div class="data-section">
+            <div class="data-label">Statistics</div>
+            <div class="data-actions">
+              <button class="data-btn btn-import" onclick="triggerImport('stats')">📥 Import</button>
+              <button class="data-btn btn-export" onclick="exportDataSection('stats')">📤 Export</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dashboard">
+      <h4>📊 Activity</h4>
+      <div class="dash-row"><span class="dash-label">Problems</span><span class="dash-value" id="dashLc">0</span></div>
+      <div class="dash-row"><span class="dash-label">Topics</span><span class="dash-value" id="dashGfg">0</span></div>
+      <div class="dash-filters">
+        <label><input type="radio" name="dashRange" value="daily" checked> Daily</label>
+        <label><input type="radio" name="dashRange" value="weekly"> Weekly</label>
+        <label><input type="radio" name="dashRange" value="monthly"> Monthly</label>
+      </div>
+      <div class="activity-meta" id="activityMeta"></div>
+      <div id="activityToggle" class="activity-toggle">▾ Show trend</div>
+      <div id="activityExpand" class="activity-expand hidden">
+        <div class="activity-legend">
+          <span><i class="legend problems"></i> Problems</span>
+          <span><i class="legend topics"></i> Topics</span>
+          <span><i class="legend avg"></i> Consistency</span>
+        </div>
+        <canvas id="activityChart"></canvas>
+        <canvas id="hourHeatmap"></canvas>
+        <div class="activity-range">
+          <button onclick="setActivityRange(7)">7</button>
+          <button class="active" onclick="setActivityRange(14)">14</button>
+          <button onclick="setActivityRange(30)">30</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MY VIEW ===== -->
+    <div class="my-view-card" id="myViewCard">
+      <div class="my-view-settings" id="myViewSettingsBtn" onclick="toggleMyViewEdit()" title="Settings">⚙️</div>
+      
+      <!-- Display Mode -->
+      <div id="myViewDisplay" class="my-view-section">
+        <div class="my-view-avatar" id="myViewAvatar">👤</div>
+        <div class="my-view-name" id="myViewName">Your Name</div>
+        
+        <div class="my-view-links">
+          <button class="my-view-btn resume-btn" onclick="openMyViewResume()">📄 View Resume</button>
+          
+          <div class="my-view-link-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" class="my-view-link-logo" onclick="openMyViewLinkedIn()">
+            <span class="my-view-link-text" id="myViewLinkedInText" onclick="openMyViewLinkedIn()">linkedin.com</span>
+            <span class="my-view-copy" onclick="copyMyViewLink('linkedin')" title="Copy Link">📋</span>
+          </div>
+
+          <div class="my-view-link-row">
+            <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub" class="my-view-link-logo" onclick="openMyViewGitHub()">
+            <span class="my-view-link-text" id="myViewGitHubText" onclick="openMyViewGitHub()">github.com</span>
+            <span class="my-view-copy" onclick="copyMyViewLink('github')" title="Copy Link">📋</span>
+          </div>
+
+          <div class="my-view-overleaf-row" id="overleafRow">
+            <div class="overleaf-brand" onclick="openOverleafProject()">
+              <svg class="overleaf-logo" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <path d="M75 10 C45 10 20 35 18 65 C16 95 35 125 65 138 C60 110 62 80 75 55 C88 80 90 110 85 138 C115 125 134 95 132 65 C130 35 105 10 75 10Z" fill="#4DAF50"/>
+                <path d="M75 55 C62 80 60 110 65 138 C70 140 72 141 75 141 C78 141 80 140 85 138 C90 110 88 80 75 55Z" fill="#388E3C"/>
+              </svg>
+              <span class="overleaf-label">Overleaf Resume</span>
+            </div>
+            <span class="overleaf-edit-icon" onclick="openOverleafSettings()" title="Edit project link">✎</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div id="myViewEdit" class="my-view-section hidden">
+        <h4 class="my-view-edit-title">Edit Profile</h4>
+        
+        <label class="my-view-input-label">Profile Picture (Image)</label>
+        <input type="file" id="myViewPicInput" accept="image/*" class="my-view-input-file">
+        
+        <label class="my-view-input-label">Name</label>
+        <input type="text" id="myViewNameInput" class="my-view-input">
+        
+        <label class="my-view-input-label">LinkedIn URL</label>
+        <input type="url" id="myViewLinkedInInput" class="my-view-input">
+        
+        <label class="my-view-input-label">GitHub URL</label>
+        <input type="url" id="myViewGitHubInput" class="my-view-input">
+
+        <label class="my-view-input-label">Overleaf Project URL</label>
+        <input type="url" id="myViewOverleafInput" class="my-view-input" placeholder="https://www.overleaf.com/project/...">
+
+        <label class="my-view-input-label">Resume (PDF)</label>
+        <input type="file" id="myViewResumeInput" accept="application/pdf" class="my-view-input-file">
+
+        <button class="my-view-save-btn" onclick="saveMyViewEdits()">Save Changes</button>
+      </div>
+    </div>
+    
+    <!-- AI Worker Card -->
+    <div class="ai-worker-card anim-slide-right delay-3">
+      <h4>🤖 AI Worker</h4>
+      <div class="ai-logos">
+        <a href="https://chatgpt.com/" target="_blank" class="ai-logo-link chatgpt" data-name="ChatGPT">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT">
+        </a>
+        <a href="https://claude.ai/" target="_blank" class="ai-logo-link claude" data-name="Claude">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Claude-ai-icon.svg" alt="Claude">
+        </a>
+        <a href="https://gemini.google.com/" target="_blank" class="ai-logo-link gemini" data-name="Gemini">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini">
+        </a>
+        <a href="https://www.perplexity.ai/" target="_blank" class="ai-logo-link perplexity" data-name="Perplexity">
+          <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/perplexity-ai-icon.svg" alt="Perplexity">
+        </a>
+        <a href="https://grok.com/" target="_blank" class="ai-logo-link grok" data-name="Grok">
+          <img src="https://pngdownload.io/wp-content/uploads/2025/05/Grok-Logo-xAI-Futuristic-AI.webp" alt="Grok">
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="brand-logo" onclick="toggleUniverseMode()" title="Toggle Universe Zen Mode">
+      <svg width="42" height="42" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+        <defs>
+          <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#a855f7" />
+          </linearGradient>
+          <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g class="orbits">
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(30 50 50)" opacity="0.7"/>
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(150 50 50)" opacity="0.7"/>
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(90 50 50)" opacity="0.7"/>
+        </g>
+        <circle cx="50" cy="50" r="8" fill="url(#star)" filter="url(#glow)"/>
+        <path d="M50 30 L52 46 L70 50 L52 54 L50 70 L48 54 L30 50 L48 46 Z" fill="#ffffff" opacity="0.9" filter="url(#glow)"/>
+      </svg>
+      <h1>All For One</h1>
+    </div>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <div class="cards">
+
+      <!-- AI Chat -->
+      <div class="card ai-chat-card anim-fade-up delay-2" id="aiChatCard">
+        <div class="ai-chat-header">
+          <span style="font-size: 1rem; font-weight: 800; background: linear-gradient(135deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">One Mind</span>
+          <div class="ai-chat-actions">
+            <button class="ai-icon-btn ai-clear-btn" onclick="clearCurrentAiChat()" title="Clear Chat">🗑</button>
+            <button class="ai-icon-btn" onclick="toggleAiHistory()" title="History">🕒</button>
+            <button class="ai-icon-btn" onclick="openAiSettings()" title="API Settings">⚙️</button>
+            <button class="ai-chat-max-btn" onclick="toggleMaximizeAIChat()" title="Maximize">🗖</button>
+          </div>
+        </div>
+        
+        <!-- History Sidebar (hidden by default) -->
+        <div class="ai-history-panel" id="aiHistoryPanel">
+          <div class="ai-history-header">
+            <h4>Conversations</h4>
+            <span class="ai-history-close" onclick="toggleAiHistory()">✕</span>
+          </div>
+          <div class="ai-history-list" id="aiHistoryList">
+            <!-- Dynamically populated -->
+          </div>
+          <button class="ai-new-chat-btn" onclick="startNewAiChat()">+ New Chat</button>
+        </div>
+        <div class="ai-chat-messages" id="aiChatMessages">
+          <div class="ai-welcome">Select a model and ask a question!</div>
+        </div>
+        <div class="ai-chat-input-area">
+          <div class="ai-input-wrapper">
+            <div class="ai-custom-dropdown" id="aiDropdown" tabindex="0">
+              <div class="ai-dropdown-selected" onclick="toggleAiDropdown()">
+                <img id="aiSelectedLogo" src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT">
+                <span id="aiSelectedName">ChatGPT</span>
+                <span class="ai-dropdown-arrow">▼</span>
+              </div>
+              <div class="ai-dropdown-options" id="aiDropdownOptions">
+                <div class="ai-dropdown-option" onclick="selectAiModel('chatgpt', 'ChatGPT', 'https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg')">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT"> ChatGPT
+                </div>
+                <div class="ai-dropdown-option" onclick="selectAiModel('gemini', 'Gemini', 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg')">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini"> Gemini
+                </div>
+              </div>
+            </div>
+            <input id="aiChatInput" type="text" placeholder="Message One Mind..." autocomplete="off"/>
+            <span class="ai-send-btn" onclick="sendChatMessage()">➤</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LeetCode -->
+      <div class="card anim-fade-up delay-3">
+        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png">
+        <div class="title">LeetCode</div>
+        <input id="lcNum" type="number" placeholder="Problem number">
+        <input id="lcName" type="text" placeholder="Problem name">
+        <button onclick="openLC()">Search</button>
+        <div class="clear-history" onclick="clearHistory('lc','lcRecent')" title="Clear history">🗑</div>
+        <div class="recent-box" id="lcRecent"></div>
+      </div>
+
+      <!-- GFG -->
+      <div class="card anim-fade-up delay-4">
+        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/4/43/GeeksforGeeks.svg">
+        <div class="title">GeeksforGeeks</div>
+        <input id="gfgInput" type="text" placeholder="Topic">
+        <button onclick="openGFG()">Search</button>
+        <div class="clear-history" onclick="clearHistory('gfg','gfgRecent')" title="Clear history">🗑</div>
+        <div class="recent-box" id="gfgRecent"></div>
+      </div>
+
+      <!-- C++ Interview MCQ Portal Card -->
+      <div class="card cpp-mcq-card anim-fade-up delay-4" onclick="window.location.href='cpp-mcq/index.html'">
+        <div class="cpp-mcq-icon">&lt;C++/&gt;</div>
+        <div class="title">C++ Interview MCQs</div>
+        <p class="cpp-mcq-desc">200+ categorized questions with instant answer reveal & progress tracking</p>
+        <div class="cpp-mcq-stats">
+          <span id="cppMcqProgress">0%</span> complete
+        </div>
+        <button class="cpp-mcq-btn" onclick="event.stopPropagation(); window.location.href='cpp-mcq/index.html'">
+          🚀 Start Practicing
+        </button>
+      </div>
+
+      <!-- Pocket Card -->
+      <div class="card pocket-card anim-fade-up delay-4" id="pocketCard">
+        <div class="pocket-header-icon">🗂️</div>
+        <div class="title">Pocket</div>
+        <p class="pocket-desc">Securely store documents offline</p>
+        
+        <div class="pocket-form">
+          <input id="pocketDocName" type="text" placeholder="Document Name (required)">
+          <input id="pocketDocCategory" type="text" placeholder="Category (optional)">
+          
+          <label class="pocket-upload-btn">
+            ⬆️ Select File
+            <input type="file" id="pocketFileInput" hidden onchange="handlePocketFileSelect(event)">
+          </label>
+          <div id="pocketFileName" class="pocket-file-name">No file selected</div>
+          
+          <button class="pocket-save-btn" onclick="saveToPocket()">Save Document</button>
+        </div>
+        
+        <div class="pocket-divider"></div>
+        <button class="pocket-gallery-btn" onclick="openPocketGallery()">🖼️ Open Gallery View</button>
+      </div>
+
+    </div>
+
+    <!-- Pinned Bar -->
+    <div class="pinned anim-fade-up delay-4">
+      <h3>📌 Pinned Bar</h3>
+      <div class="pin-input">
+        <input id="pinTitle" type="text" placeholder="Title">
+        <input id="pinInput" type="text" placeholder="Paste link">
+        <input id="pinCategory" type="text" placeholder="Category (General)" list="categorySuggestions">
+        <datalist id="categorySuggestions"></datalist>
+        <span class="pin-add-btn" onclick="addPin()" title="Add Pin">＋</span>
+        <span class="pin-sep"></span>
+        <input id="pinSearch" type="text" placeholder="Search pins" oninput="searchPins(this.value)">
+        <span class="pin-search-btn" onclick="searchPins(document.getElementById('pinSearch').value)">🔍</span>
+      </div>
+      <div class="pin-list" id="pinList"></div>
+    </div>
+  </div>
+
+  <!-- Resume Modal -->
+  <div id="resumeModal"
+    style="position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;z-index:999;align-items:center;justify-content:center;">
+    <div style="width:80%;height:90%;background:#020617;border-radius:10px;overflow:hidden;">
+      <div style="text-align:right;padding:6px;">
+        <span style="cursor:pointer;color:#f87171" onclick="closeResume()">✕</span>
+      </div>
+      <iframe id="resumeFrame" style="width:100%;height:95%;border:none;"></iframe>
+    </div>
+  </div>
+
+  <!-- Pocket Gallery Modal -->
+  <div id="pocketGalleryModal" class="pocket-modal">
+    <div class="pocket-modal-content">
+      <div class="pocket-modal-header">
+        <h3 class="pocket-modal-title">🖼️ Pocket Gallery</h3>
+        <span class="pocket-modal-close" onclick="closePocketGallery()">✕</span>
+      </div>
+      <div class="pocket-gallery-filters">
+        <input type="text" id="pocketSearch" placeholder="Search by name..." oninput="renderPocketGallery()">
+        <select id="pocketCategoryFilter" onchange="renderPocketGallery()">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+      <div class="pocket-gallery-grid" id="pocketGalleryGrid">
+        <!-- Gallery items injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Pocket Document Viewer Modal -->
+  <div id="pocketViewerModal" class="pocket-viewer-modal">
+    <div class="pocket-viewer-content">
+      <div class="pocket-viewer-header">
+        <h3 id="pocketViewerTitle">Document Viewer</h3>
+        <span class="pocket-modal-close" onclick="closePocketViewer()">✕</span>
+      </div>
+      <div id="pocketViewerContainer" class="pocket-viewer-container">
+        <!-- Content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Settings Modal -->
+  <div id="aiSettingsModal" class="pocket-modal">
+    <div class="pocket-modal-content" style="max-width: 450px;">
+      <div class="pocket-modal-header">
+        <h3 class="pocket-modal-title">⚙️ AI API Settings</h3>
+        <span class="pocket-modal-close" onclick="closeAiSettings()">✕</span>
+      </div>
+      <div style="padding: 1rem; color: #94a3b8; font-size: 0.9rem;">
+        Keys are stored locally in your browser and sent directly to the providers.
+      </div>
+      <div style="padding: 0 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+          <label style="display:block; color:var(--accent); font-weight:600; margin-bottom:0.3rem;">OpenAI (ChatGPT)</label>
+          <input type="password" id="key_chatgpt" placeholder="sk-..." class="my-view-input" style="width:100%">
+        </div>
+        <div>
+          <label style="display:block; color:var(--accent); font-weight:600; margin-bottom:0.3rem;">Google Gemini</label>
+          <input type="password" id="key_gemini" placeholder="AIza..." class="my-view-input" style="width:100%">
+        </div>
+        <button class="my-view-save-btn" style="margin-top:0.5rem;" onclick="saveAiKeys()">Save Keys</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/pins.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/pocket.js"></script>
+  <script src="js/myview.js"></script>
+  <script src="js/ai-chat.js"></script>
+  <script src="js/data-center.js"></script>
+  <script src="js/init.js"></script>
+  <script src="js/cosmos.js"></script>
+
+  <script>
+    // FINAL SAFETY RENDER
+    setTimeout(() => {
+        const keys = ['pins', 'stats', 'studyData'];
+        const found = keys.filter(k => localStorage.getItem(k)).length;
+        console.log(`[Safety Check] ${found}/${keys.length} keys present.`);
+        
+        // If data is there but UI is empty, force a re-render
+        if (found > 0) {
+            if (typeof renderPins === 'function') renderPins();
+            if (typeof renderStudyPanel === 'function') renderStudyPanel();
+            if (typeof updateDashboard === 'function') updateDashboard();
+        }
+    }, 500);
+  </script>
+</body>
+
+</html>
