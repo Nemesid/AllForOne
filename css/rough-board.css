@@ -1,0 +1,91 @@
+/* ===== ROUGH BOARD (CHALKBOARD) ===== */
+.rough-board {
+    background: radial-gradient(circle at top, #134e4a, #042f2e);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.rough-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ecfeff;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 6px rgba(236, 254, 255, 0.4);
+}
+
+.rough-list {
+    flex: 1;
+    width: 100%;
+    max-width: 16rem;
+    margin: 0 0 0.6rem;
+    overflow-y: auto;
+    list-style: none;
+    padding-left: 0;
+}
+
+.rough-list li {
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ecfeff;
+    text-shadow: 0 0 4px rgba(236, 254, 255, 0.35);
+    position: relative;
+    padding-left: 14px;
+}
+
+.rough-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #ecfeff;
+    font-size: 1rem;
+    text-shadow: 0 0 4px rgba(236, 254, 255, 0.5);
+}
+
+.rough-delete {
+    cursor: pointer;
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-left: 8px;
+}
+
+.rough-delete:hover {
+    opacity: 1;
+    color: #f87171;
+}
+
+.rough-input {
+    display: flex;
+    gap: 6px;
+}
+
+#roughInput,
+.rough-add {
+    height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+#roughInput {
+    flex: 1;
+    background: rgba(2, 44, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ecfeff;
+}
+
+.rough-add {
+    width: 42px;
+    justify-content: center;
+    background: rgba(236, 254, 255, 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 1rem;
+}
+
+.rough-add:hover {
+    background: rgba(236, 254, 255, 0.25);
+}

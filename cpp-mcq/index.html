@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Interview MCQ Mastery</title>
+    <meta name="description" content="Master C++ interview questions with 100+ categorized MCQs covering all topics from basics to advanced concepts.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <a href="../index.html" class="back-btn" title="Back to Dashboard">🔙 Dashboard</a>
+                <div class="logo-icon">
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="logo-text">C++</span>
+                    <span class="logo-bracket">/&gt;</span>
+                </div>
+                <div class="logo-title">
+                    <h1>C++ Interview MCQ Mastery</h1>
+                    <p class="tagline">Master every concept, ace every interview</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill" id="stat-progress">
+                    <span class="stat-icon">📊</span>
+                    <span class="stat-label">Progress</span>
+                    <span class="stat-value" id="overall-progress">0%</span>
+                </div>
+                <div class="stat-pill" id="stat-correct">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-label">Correct</span>
+                    <span class="stat-value" id="overall-correct">0</span>
+                </div>
+                <div class="stat-pill" id="stat-wrong">
+                    <span class="stat-icon">❌</span>
+                    <span class="stat-label">Wrong</span>
+                    <span class="stat-value" id="overall-wrong">0</span>
+                </div>
+                <button class="reset-btn" id="reset-btn" title="Reset all progress">
+                    <span>🔄</span> Reset
+                </button>
+            </div>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="global-progress-bar"></div>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav id="category-nav">
+        <div class="nav-scroll-container" id="nav-scroll">
+            <!-- Populated by JS -->
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <div class="questions-container" id="questions-container">
+            <!-- Populated by JS -->
+        </div>
+    </main>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top-btn" id="scroll-top-btn" title="Scroll to top">↑</button>
+
+    <!-- Resume Banner -->
+    <div class="resume-banner" id="resume-banner">
+        <div class="resume-content">
+            <span class="resume-icon">🔖</span>
+            <span class="resume-text">Welcome back! Resume from where you left off?</span>
+            <button class="resume-yes" id="resume-yes">Resume</button>
+            <button class="resume-no" id="resume-no">Start Fresh</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="questions2.js"></script>
+    <script src="questions3.js"></script>
+    <script src="questions4.js"></script>
+    <script src="questions5.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
