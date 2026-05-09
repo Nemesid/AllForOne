@@ -81,6 +81,18 @@
   transform: scale(1.2);
 }
 
+@media (max-width: 480px) {
+  .ai-logos {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .ai-logo-link {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 /* Tooltip on hover */
 .ai-logo-link::before {
   content: attr(data-name);
@@ -115,6 +127,12 @@
 /* ===== AI CHAT CARD ===== */
 .ai-chat-card {
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@media (max-width: 768px) {
+  .ai-chat-card.ai-chat-maximized {
+    inset: 0 !important;
+  }
 }
 
 .ai-chat-header {

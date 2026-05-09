@@ -263,8 +263,13 @@ function showAddTopicInput(cat) {
 }
 
 function toggleStudySettings() {
-  const isHidden = studySettingsPanel.classList.toggle("hidden");
-  if (!isHidden) {
+  const isSettingsHidden = studySettingsPanel.classList.toggle("hidden");
+  
+  // COMPLETELY CHANGE: Hide studyPanel when settings are shown
+  if (!isSettingsHidden) {
+    studyPanel.classList.add("hidden");
     renderStudySettings();
+  } else {
+    studyPanel.classList.remove("hidden");
   }
 }

@@ -204,5 +204,71 @@ function openOverleafSettings() {
   }, 100);
 }
 
+/* ===== ATS FUNCTIONS ===== */
+
+async function generateATSScore() {
+  const genBtn = document.querySelector(".ats-gen-btn");
+  const resultArea = document.getElementById("atsResult");
+  
+  // Use the resume_id from the Job Assistant if available, or fetch latest
+  let resumeId = typeof currentResumeId !== 'undefined' ? currentResumeId : null;
+  
+  genBtn.innerHTML = "✨ Analyzing...";
+  genBtn.disabled = true;
+  
+  try {
+    // ALWAYS fetch the latest resume ID from the backend to ensure we're analyzing the right file
+    const res = await fetch("http://127.0.0.1:8000/api/resume/latest");
+    const data = await res.json();
+    
+    if (data.success && data.data) {
+      resumeId = data.data.id;
+    }
+    
+    if (!resumeId) {
+      alert("No resume found in backend. Please upload one in the Job Assistant first.");
+      genBtn.innerHTML = "✨ Generate ATS Score";
+      genBtn.disabled = false;
+      return;
+    }
+    
+    // Get Gemini API key from AI Chat settings
+    let geminiKey = "";
+    const aiKeysStored = localStorage.getItem('ai_keys');
+    if (aiKeysStored) {
+      const keys = JSON.parse(aiKeysStored);
+      geminiKey = keys.gemini || "";
+    }
+    
+    const url = `http://127.0.0.1:8000/api/resume/ats-score/${resumeId}` + (geminiKey ? `?api_key=${geminiKey}` : "");
+    const scoreRes = await fetch(url);
+    const scoreData = await scoreRes.json();
+    
+    if (scoreData.success) {
+      const result = scoreData.data;
+      resultArea.classList.remove("hidden");
+      
+      // Update score and bar
+      document.getElementById("atsScoreValue").textContent = result.score + "%";
+      document.getElementById("atsBarFill").style.width = result.score + "%";
+      
+      // Update feedback
+      const feedbackList = result.feedback.map(f => `<span>${f}</span>`).join("");
+      document.getElementById("atsFeedback").innerHTML = feedbackList;
+      
+      genBtn.innerHTML = "✨ Re-generate Score";
+    } else {
+      alert("Error: " + scoreData.message);
+      genBtn.innerHTML = "✨ Generate ATS Score";
+    }
+  } catch (err) {
+    console.error("ATS Error:", err);
+    alert("Failed to connect to backend. Make sure the Python server is running.");
+    genBtn.innerHTML = "✨ Generate ATS Score";
+  } finally {
+    genBtn.disabled = false;
+  }
+}
+
 // Initial render
 window.addEventListener("load", renderMyView);

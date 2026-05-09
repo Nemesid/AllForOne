@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/data-center.css">
   <link rel="stylesheet" href="css/misc.css">
   <link rel="stylesheet" href="css/cosmos.css">
+  <link rel="stylesheet" href="css/job-assistant.css">
 </head>
 
 <body>
@@ -49,8 +50,13 @@
 
     <!-- ===== LEFT STUDY TRACKER ===== -->
   <div class="study-panel anim-slide-left delay-1">
-    <h3>📚 Study Tracker</h3>
+    <h3 onclick="toggleStudyCollapse(event)">📚 Study Tracker</h3>
     <div class="study-settings" onclick="toggleStudySettings()">⚙️</div>
+    <div class="study-panel-toggle" onclick="toggleStudyCollapse(event)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
     <div id="studyPanel"></div>
     <div id="studySettingsPanel" class="study-settings-panel hidden">
       <h4>⚙️ Study Settings</h4>
@@ -62,11 +68,49 @@
     </div>
   </div>
 
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="brand-logo" onclick="toggleUniverseMode()" title="Toggle Universe Zen Mode">
+      <svg width="42" height="42" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+        <defs>
+          <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#a855f7" />
+          </linearGradient>
+          <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <g class="orbits">
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(30 50 50)" opacity="0.7"/>
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(150 50 50)" opacity="0.7"/>
+          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(90 50 50)" opacity="0.7"/>
+        </g>
+        <circle cx="50" cy="50" r="8" fill="url(#star)" filter="url(#glow)"/>
+        <path d="M50 30 L52 46 L70 50 L52 54 L50 70 L48 54 L30 50 L48 46 Z" fill="#ffffff" opacity="0.9" filter="url(#glow)"/>
+      </svg>
+      <h1>All For One</h1>
+    </div>
+  </div>
+
   <!-- ===== RIGHT PANEL ===== -->
   <div class="right-panel anim-slide-right delay-2">
     <!-- ===== DATA CENTER ===== -->
     <div class="data-center-card">
-      <h4>💾 Data Center</h4>
+      <div class="right-panel-toggle" onclick="toggleRightPanelCollapse(event)">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <h4 onclick="toggleRightPanelCollapse(event)">💾 Data Center</h4>
       <div class="data-center-sections">
         <!-- Always Visible: All Data -->
         <div class="data-section primary">
@@ -173,6 +217,22 @@
             </div>
             <span class="overleaf-edit-icon" onclick="openOverleafSettings()" title="Edit project link">✎</span>
           </div>
+
+          <!-- ATS Score Section -->
+          <div class="ats-section">
+            <button class="ats-gen-btn" onclick="generateATSScore()">✨ Generate ATS Score</button>
+            <div id="atsResult" class="ats-result hidden">
+              <div class="ats-header">
+                <span>ATS Score</span>
+                <span id="atsScoreValue" class="ats-score">0%</span>
+              </div>
+              <div class="ats-bar-bg">
+                <div id="atsBarFill" class="ats-bar-fill" style="width: 0%"></div>
+              </div>
+              <div id="atsFeedback" class="ats-feedback"></div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -222,39 +282,6 @@
           <img src="https://pngdownload.io/wp-content/uploads/2025/05/Grok-Logo-xAI-Futuristic-AI.webp" alt="Grok">
         </a>
       </div>
-    </div>
-  </div>
-
-  <!-- ===== HEADER ===== -->
-  <div class="header">
-    <div class="brand-logo" onclick="toggleUniverseMode()" title="Toggle Universe Zen Mode">
-      <svg width="42" height="42" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
-        <defs>
-          <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#a855f7" />
-          </linearGradient>
-          <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#facc15" />
-            <stop offset="100%" stop-color="#f59e0b" />
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-            <feMerge>
-              <feMergeNode in="coloredBlur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-        <g class="orbits">
-          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(30 50 50)" opacity="0.7"/>
-          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(150 50 50)" opacity="0.7"/>
-          <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="url(#orbit)" stroke-width="2.5" transform="rotate(90 50 50)" opacity="0.7"/>
-        </g>
-        <circle cx="50" cy="50" r="8" fill="url(#star)" filter="url(#glow)"/>
-        <path d="M50 30 L52 46 L70 50 L52 54 L50 70 L48 54 L30 50 L48 46 Z" fill="#ffffff" opacity="0.9" filter="url(#glow)"/>
-      </svg>
-      <h1>All For One</h1>
     </div>
   </div>
 
@@ -368,6 +395,19 @@
         <button class="pocket-gallery-btn" onclick="openPocketGallery()">🖼️ Open Gallery View</button>
       </div>
 
+      <!-- Job Assistant Card -->
+      <div class="card job-assistant-card anim-fade-up delay-4" onclick="openJobAssistant()">
+        <div class="job-assistant-icon">💼</div>
+        <div class="title">Job Assistant</div>
+        <p class="job-assistant-desc">AI-powered job matching based on your resume</p>
+        <div class="job-assistant-stats">
+          <span id="jobMatchCount">0</span> matches found
+        </div>
+        <button class="job-assistant-btn" onclick="event.stopPropagation(); openJobAssistant()">
+          🚀 Find Jobs
+        </button>
+      </div>
+
     </div>
 
     <!-- Pinned Bar -->
@@ -454,6 +494,154 @@
     </div>
   </div>
 
+  <!-- Job Assistant Modal -->
+  <div id="jobAssistantModal" class="job-modal">
+    <div class="job-modal-content">
+      <div class="job-modal-header">
+        <h3 class="job-modal-title">💼 AI Job Assistant</h3>
+        <span class="job-modal-close" onclick="closeJobAssistant()">✕</span>
+      </div>
+      
+      <!-- Tabs -->
+      <div class="job-tabs">
+        <div class="job-tab active" onclick="switchJobTab('tabResume')">1. Resume</div>
+        <div class="job-tab" onclick="switchJobTab('tabPrefs')">2. Preferences</div>
+        <div class="job-tab" onclick="switchJobTab('tabJobs')">3. Matched Jobs <span class="job-tab-badge" id="tabJobsBadge">0</span></div>
+        <div class="job-tab" onclick="switchJobTab('tabSaved')">4. Saved <span class="job-tab-badge" id="tabSavedBadge">0</span></div>
+      </div>
+      
+      <!-- Tab 1: Resume -->
+      <div id="tabResume" class="job-tab-content active">
+        <div class="job-upload-area">
+          <div class="upload-dropzone" id="resumeDropzone" onclick="triggerResumeUpload()">
+            <div class="upload-icon">📄</div>
+            <div class="upload-text">Click or Drag to Upload Resume</div>
+            <div class="upload-subtext">Supports PDF and DOCX formats</div>
+            <input type="file" id="resumeFileInput" hidden accept=".pdf,.docx,.doc" onchange="handleResumeFile(event)">
+          </div>
+          
+          <div id="parsedResumeData" class="parsed-data-container hidden">
+            <h4 class="parsed-section-title">Parsed Data Profile</h4>
+            <div style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">This data will be used to match you with the best jobs.</div>
+            
+            <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.5rem;">Extracted Skills</div>
+            <div id="parsedSkills" class="skill-chips"></div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+              <div>
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                  Experience <span id="totalExpText" style="color: #10b981; font-size: 0.85rem;"></span>
+                </div>
+                <div id="parsedExp" class="exp-timeline"></div>
+              </div>
+              <div>
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.5rem;">Education</div>
+                <div id="parsedEdu" class="exp-timeline"></div>
+              </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+              <button class="btn-primary" onclick="switchJobTab('tabPrefs')">Next: Set Preferences →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tab 2: Preferences -->
+      <div id="tabPrefs" class="job-tab-content">
+        <div class="job-prefs-form">
+          <div class="pref-group full-width">
+            <label class="pref-label">Desired Role</label>
+            <input type="text" id="prefRole" class="pref-input" placeholder="e.g. Senior Frontend Developer">
+          </div>
+          
+          <div class="pref-group">
+            <label class="pref-label">Experience Level</label>
+            <select id="prefExp" class="pref-select">
+              <option value="entry">Entry Level (0-2 years)</option>
+              <option value="junior">Junior (1-3 years)</option>
+              <option value="mid" selected>Mid Level (3-6 years)</option>
+              <option value="senior">Senior (5+ years)</option>
+              <option value="lead">Lead / Staff</option>
+            </select>
+          </div>
+          
+          <div class="pref-group">
+            <label class="pref-label">Work Mode</label>
+            <select id="prefMode" class="pref-select">
+              <option value="any">Any (Remote, Hybrid, Onsite)</option>
+              <option value="remote" selected>Remote Only</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">Onsite Only</option>
+            </select>
+          </div>
+          
+          <div class="pref-group full-width">
+            <label class="pref-label">Locations (Press Enter to add)</label>
+            <input type="text" id="prefNewLoc" class="pref-input" placeholder="e.g. Bangalore, San Francisco, London">
+            <div id="prefLocationsList" class="locations-container">
+              <div class="loc-chip">Remote <span onclick="this.parentElement.remove()">✕</span></div>
+            </div>
+          </div>
+          
+          <div class="pref-group">
+            <label class="pref-label">Min Salary Expectation (USD/Year or INR)</label>
+            <input type="number" id="prefSalary" class="pref-input" placeholder="e.g. 120000">
+          </div>
+          
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="switchJobTab('tabResume')">← Back</button>
+            <button class="btn-primary" onclick="savePreferences()">Save & Find Jobs →</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tab 3: Matched Jobs -->
+      <div id="tabJobs" class="job-tab-content">
+        <div class="job-controls">
+          <div class="job-search-box">
+            🔍 <input type="text" id="jobSearchInput" placeholder="Filter jobs..." onkeyup="filterJobs()">
+          </div>
+          <div class="job-filters">
+            <select id="filterSource" class="pref-select" style="padding: 0.5rem;" onchange="filterJobs()">
+              <option value="all">All Sources</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="indeed">Indeed</option>
+              <option value="naukri">Naukri</option>
+              <option value="wellfound">Wellfound</option>
+            </select>
+            <button class="btn-secondary" style="padding: 0.5rem 1rem;" onclick="searchJobs(true)">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="jobsGrid" class="job-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      
+      <!-- Tab 4: Saved Jobs -->
+      <div id="tabSaved" class="job-tab-content">
+        <div class="job-controls" style="justify-content: flex-end;">
+          <button class="btn-secondary" onclick="exportJobs()">📥 Export CSV</button>
+        </div>
+        <div id="savedJobsGrid" class="job-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      
+      <!-- Loading Overlay -->
+      <div id="jobLoader" class="job-loading">
+        <div class="spinner"></div>
+        <div id="jobLoaderText" style="color: white; font-weight: 600;">Processing...</div>
+      </div>
+      
+      <!-- API Status -->
+      <div class="api-status">
+        <div id="apiStatusDot" class="status-dot"></div>
+        <span id="apiStatusText">Checking Backend...</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="js/utils.js"></script>
   <script src="js/activity.js"></script>
@@ -464,6 +652,7 @@
   <script src="js/myview.js"></script>
   <script src="js/ai-chat.js"></script>
   <script src="js/data-center.js"></script>
+  <script src="js/job-assistant.js"></script>
   <script src="js/init.js"></script>
   <script src="js/cosmos.js"></script>
 

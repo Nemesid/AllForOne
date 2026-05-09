@@ -96,3 +96,56 @@ function updateCppMcqProgress() {
     }
   } catch {}
 }
+
+// Mobile Study Panel Toggle
+function toggleStudyPanel() {
+  const panel = document.querySelector('.study-panel');
+  if (panel) {
+    panel.classList.toggle('mobile-active');
+  }
+}
+
+// NEW: Collapsible Logic for specific 3-line / Menu requests
+function toggleStudyCollapse(e) {
+  if (e) e.stopPropagation();
+  const panel = document.querySelector('.study-panel');
+  if (panel) {
+    panel.classList.toggle('expanded');
+    // Don't overwrite spans, let CSS handle the visual change if needed
+  }
+}
+
+function toggleRightPanelCollapse(e) {
+  if (e) e.stopPropagation();
+  const panel = document.querySelector('.right-panel');
+  if (panel) {
+    panel.classList.toggle('expanded');
+  }
+}
+
+// Close mobile sidebar when clicking outside
+document.addEventListener('click', (e) => {
+  if (window.innerWidth <= 768) {
+    const studyPanel = document.querySelector('.study-panel');
+    const rightPanel = document.querySelector('.right-panel');
+    
+    // Study Panel expanded logic
+    if (studyPanel && studyPanel.classList.contains('expanded')) {
+       if (!studyPanel.contains(e.target)) {
+         studyPanel.classList.remove('expanded');
+       }
+    }
+
+    // Right Panel expanded logic
+    if (rightPanel && rightPanel.classList.contains('expanded')) {
+       if (!rightPanel.contains(e.target)) {
+         rightPanel.classList.remove('expanded');
+       }
+    }
+  }
+});
+
+// Job Assistant init
+if (typeof checkBackendStatus === "function") {
+  setTimeout(checkBackendStatus, 1000);
+}

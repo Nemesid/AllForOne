@@ -12,7 +12,89 @@
   box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05);
   padding: 1.2rem 0.8rem;
   overflow-y: auto;
-  z-index: 50;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .study-panel {
+    position: fixed;
+    left: 0;
+    top: 60px;
+    width: 45px; /* Peek width */
+    height: calc(100vh - 60px);
+    margin: 0;
+    z-index: 2000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    padding: 1.2rem 0;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+  }
+  
+  .study-panel.expanded {
+    width: 300px;
+    max-height: calc(100vh - 60px);
+    padding: 1.2rem 0.8rem;
+  }
+
+  .study-panel-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    cursor: pointer;
+    width: 20px;
+  }
+  
+  .study-panel-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .study-panel.expanded .study-panel-toggle {
+    top: 15px;
+    right: 15px;
+    left: auto;
+    transform: none;
+  }
+  
+  .study-panel h3 {
+    display: none; /* Hide in peek mode */
+  }
+  
+  .study-panel.expanded h3 {
+    display: block;
+    writing-mode: horizontal-tb;
+    transform: none;
+    opacity: 1;
+    margin: 0 0 0.6rem;
+  }
+  
+  .study-panel #studyPanel {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .study-panel.expanded #studyPanel {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.study-panel-toggle {
+  display: none;
 }
 
 .study-panel h3 {

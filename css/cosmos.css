@@ -25,7 +25,7 @@
   height: 200vh;
   transform-origin: center center;
   animation: rotateCosmos 360s linear infinite;
-  z-index: 0;
+  z-index: -1;
 }
 
 .star-layer {
